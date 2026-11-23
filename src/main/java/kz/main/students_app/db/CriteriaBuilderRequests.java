@@ -21,11 +21,8 @@ import java.util.List;
 public class CriteriaBuilderRequests {
 
     private final StudentRepository studentRepository;
-
     @PersistenceContext
     private EntityManager entityManager;
-
-
 
     public List<Student> findStudentsByFullNameAndGpa(String fullName, Double gpa){
 

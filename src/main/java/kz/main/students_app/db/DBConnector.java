@@ -2,6 +2,7 @@ package kz.main.students_app.db;
 
 import kz.main.students_app.model.Student;
 import kz.main.students_app.model.City;
+import org.springframework.stereotype.Controller;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

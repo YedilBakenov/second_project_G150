@@ -1,0 +1,31 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.6.xsd">
+
+    <changeSet id="2026_10_23_init_tables_1" author="yedil.bakenov">
+        <sqlFile
+                dbms="postgresql"
+                encoding="UTF-8"
+                endDelimiter=";"
+                path="db/changelog/changes/2026_10_23_init_tables_1.sql"
+                relativeToChangelogFile="false"
+                stripComments="true"
+                splitStatements="true"
+        />
+    </changeSet>
+
+    <changeSet id="2026_10_23_insert_into_students_2" author="yedil.bakenov">
+        <sqlFile
+                dbms="postgresql"
+                encoding="UTF-8"
+                endDelimiter=";"
+                path="db/changelog/changes/2026_10_23_insert_into_students_2.sql"
+                relativeToChangelogFile="false"
+                stripComments="true"
+                splitStatements="true"
+        />
+    </changeSet>
+
+</databaseChangeLog>
+
