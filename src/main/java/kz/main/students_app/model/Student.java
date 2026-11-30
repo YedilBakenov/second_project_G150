@@ -1,10 +1,7 @@
 package kz.main.students_app.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +13,7 @@ import java.util.Objects;
 @Setter
 @Entity
 @Table(name = "students")
+@Builder
 public class Student {
 
     @Id

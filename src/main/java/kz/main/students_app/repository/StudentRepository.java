@@ -20,4 +20,6 @@ public interface StudentRepository extends JpaRepository<Student, Integer> {
 
     Page<Student> findByGpaGreaterThan(double gpa, Pageable pageable);
 
+    Student findStudentByIin(String iin);
+
 }
