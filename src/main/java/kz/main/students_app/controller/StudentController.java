@@ -11,6 +11,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 
 import org.springframework.ui.Model;
@@ -28,6 +29,19 @@ public class StudentController {
     private final StudentService studentService;
     private final SubjectService subjectService;
     private final CityService cityService;
+
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping(value = "/main")
+    public String mainPage(){
+        return "main";
+    }
+
+    @PreAuthorize("isAnonymous()")
+    @GetMapping(value = "/sign-in")
+    public String signIn(){
+        return "sign-in";
+    }
 
     @GetMapping(value = "/") // http://localhost:8080/
     public String getStudents(Model model){
@@ -139,15 +153,15 @@ public class StudentController {
         return "index";
     }
 
-    @GetMapping(value = "/gpa-full-name")
-    public String getStudentsByGpaAndFullName(Model model,
-                                              @RequestParam(required = false) String fullName,
-                                              @RequestParam(required = false) Double gpa){
-
-        model.addAttribute("students", studentService.findStudentsByFullNameAndGpa(fullName, gpa));
-
-        return "index";
-    }
+//    @GetMapping(value = "/gpa-full-name")
+//    public String getStudentsByGpaAndFullName(Model model,
+//                                              @RequestParam(required = false) String fullName,
+//                                              @RequestParam(required = false) Double gpa){
+//
+//        model.addAttribute("students", studentService.findStudentsByFullNameAndGpa(fullName, gpa));
+//
+//        return "index";
+//    }
 
     @GetMapping(value = "/sort-pagination")
     public String getAllStudentsByPagination(Model model,
